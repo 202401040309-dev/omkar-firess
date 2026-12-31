@@ -1,0 +1,11 @@
+@extends('layouts.app') @section('title','Contact') @section('content')
+<section class="page-hero"><div class="wrap"><div class="eyebrow"><span class="pulse"></span> START A CONVERSATION</div><h1>Let's make your<br><span>facility safer.</span></h1><p>Tell us about your site, project or maintenance requirement. Our team will get in touch to understand the next step.</p></div></section>
+<section class="section"><div class="wrap contact-grid"><div class="contact-info reveal"><div class="eyebrow dark">CONTACT OMKAR</div><h2>Talk to a <span>fire safety expert.</span></h2><p>Share a few details and our team can connect with you about the right next step.</p><a class="contact-line" href="tel:+918411097878"><span>☎</span><div><small>CALL</small><b>+91 84110 97878</b></div></a><a class="contact-line" href="tel:+919049322067"><span>☎</span><div><small>ALTERNATE</small><b>+91 90493 22067</b></div></a><a class="contact-line" href="mailto:pandurang.sawant@omkarfiresafety.com"><span>✉</span><div><small>EMAIL</small><b>pandurang.sawant@omkarfiresafety.com</b></div></a></div>
+<form class="contact-form reveal" method="POST" action="{{ route('enquiry') }}">@csrf<h3>Send an enquiry</h3><p>Fields marked * are required.</p>
+<label>Your name *<input name="name" value="{{ old('name') }}" required maxlength="120"></label>@error('name')<small class="field-error">{{ $message }}</small>@enderror
+<label>Phone number *<input name="phone" value="{{ old('phone') }}" required maxlength="30"></label>@error('phone')<small class="field-error">{{ $message }}</small>@enderror
+<label>Email address *<input type="email" name="email" value="{{ old('email') }}" required></label>@error('email')<small class="field-error">{{ $message }}</small>@enderror
+<label>I'm interested in<select name="service"><option>General enquiry</option><option>Fire audit / Fire NOC</option><option>System design & installation</option><option>Training & mock drills</option><option>AMC & maintenance</option></select></label>
+<label>Tell us about your requirement *<textarea name="message" rows="5" required>{{ old('message') }}</textarea></label>@error('message')<small class="field-error">{{ $message }}</small>@enderror
+<button class="btn btn-red" type="submit">Submit enquiry ↗</button></form></div></section>
+@endsection

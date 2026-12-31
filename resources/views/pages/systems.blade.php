@@ -1,0 +1,7 @@
+@extends('layouts.app') @section('title','Systems') @section('content')
+<section class="page-hero"><div class="wrap"><div class="eyebrow"><span class="pulse"></span> SYSTEMS & EQUIPMENT</div><h1>Protection systems,<br><span>thought through.</span></h1><p>Solutions and equipment listed in the company profile. Final selection is based on site conditions, hazard assessment and project requirements.</p></div></section>
+<section class="section"><div class="wrap"><div class="system-grid">
+@php($systems=[['Water-based protection','Hydrant, sprinkler and pump-room solutions.','hydrant-pump-room.png','01'],['Fire detection','Detection and alarm solutions for early warning.','sprinkler-piping.png','02'],['Fire suppression','Suppression solutions selected to suit site hazards.','cylinder-bank.png','03'],['Fire-fighting equipment','Essential equipment to support response readiness.','hero-extinguisher.png','04']])
+@foreach($systems as $s)<a class="system-card reveal" href="{{ route('contact') }}"><div class="system-image"><img src="{{ asset('assets/img/'.$s[2]) }}" alt="{{ $s[0] }}"><span>{{ $s[3] }}</span></div><div class="system-card-copy"><h3>{{ $s[0] }}</h3><p>{{ $s[1] }}</p><b>Discuss this system ↗</b></div></a>@endforeach
+</div><p class="system-note">System configuration, sizing and equipment selection are confirmed after understanding the facility and project scope.</p></div></section>
+@endsection
